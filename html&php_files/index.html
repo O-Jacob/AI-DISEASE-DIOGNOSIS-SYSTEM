@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HealthSystem Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-image: url('AI_pic2.avif'); /* Use your background image here */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      backdrop-filter: blur(2px);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center">
+
+  <div class="max-w-5xl mx-auto px-6 py-10">
+    <h1 class="text-4xl md:text-5xl font-bold text-center mb-10 text-white drop-shadow-lg">
+      WELCOME TO OUR<span class="text-blue-300"> HEALTHSYSTEM</span>
+    </h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+      <!-- Patient Login -->
+      <a href="login.html" class="glass-card rounded-2xl shadow-lg p-6 hover:shadow-2xl transform hover:scale-105 transition duration-300">
+        <img src="AI_pic3.jpg" alt="Patient Login" class="rounded-xl mb-4 h-40 w-full object-cover shadow-sm">
+        <h2 class="text-2xl font-semibold text-gray-800 text-center">Patient Login</h2>
+        <p class="text-center text-gray-600 mt-2">Access your health records and medical assistance.</p>
+      </a>
+
+      <!-- Doctor Login -->
+      <a href="doc_login.html" class="glass-card rounded-2xl shadow-lg p-6 hover:shadow-2xl transform hover:scale-105 transition duration-300">
+        <img src="doctor.jpeg" alt="Doctor Login" class="rounded-xl mb-4 h-40 w-full object-cover shadow-sm">
+        <h2 class="text-2xl font-semibold text-gray-800 text-center">Doctor Login</h2>
+        <p class="text-center text-gray-600 mt-2">Manage patient data and appointments.</p>
+      </a>
+
+      <!-- Admin Dashboard -->
+      <a href="admin_dashboard.html" class="glass-card rounded-2xl shadow-lg p-6 hover:shadow-2xl transform hover:scale-105 transition duration-300">
+        <img src="admin.jpeg" alt="Admin Dashboard" class="rounded-xl mb-4 h-40 w-full object-cover shadow-sm">
+        <h2 class="text-2xl font-semibold text-gray-800 text-center">Admin Panel</h2>
+        <p class="text-center text-gray-600 mt-2">Oversee system operations and manage users.</p>
+      </a>
+
+    </div>
+  </div>
+
+</body>
+</html>

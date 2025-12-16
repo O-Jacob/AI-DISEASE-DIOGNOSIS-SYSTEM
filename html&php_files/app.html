@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Appointments</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 20px;
+        }
+        h2 {
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        form {
+            margin-bottom: 0;
+        }
+        select, input[type="submit"] {
+            padding: 6px 10px;
+            margin-right: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+        .message {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .warning {
+            background-color: #fff3cd;
+            color: #85640c;
+            border: 1px solid #ffeeba;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Doctor Appointments</h2>
+
+    <?php
+
+    // Database connection details (replace with your actual credentials)
+    $servername = "localhost";
+    $username = "your_db_username";
+    $password = "your_db_password";
+    $dbname = "healthsystem";
+
+    // Create connection
+    $conn = new mysqli($servername, $username, $password, $dbname);
+
+    // Check connection
+    if ($conn->connect_error) {
+        die("<div class='error message'>Connection failed: " . $conn->connect_error . "</div>");
+    }
+
+    // --- Part 2: Handling Doctor Responses ---
+    if ($_SERVER["REQUEST_METHOD"] == "POST") {
+        $appointmentCode = $_POST["appointment_code"];
+        $action = $_POST["action"];
+        $appointmentId = $_POST["id"]; // Assuming you'll pass the 'id' as well
+        $message = "";
+        $messageClass = "";
+
+        if ($action == "accept") {
+            $updateSql = "UPDATE appointments SET status = 'Confirmed' WHERE appointment_code = '$appointmentCode'";
+            if ($conn->query($updateSql) === TRUE) {
+                $message = "Appointment '$appointmentCode' confirmed.";
+                $messageClass = "success";
+                // In a real application, you would also send a notification to the patient.
+            } else {
+                $message = "Error updating record: " . $conn->error;
+                $messageClass = "error";
+            }
+        } elseif ($action == "reschedule") {
+            // In a real application, you would typically redirect the doctor to a page where they can select a new date and time.
+            // For this basic example, we'll just update the status to indicate a reschedule request.
+            $updateSql = "UPDATE appointments SET status = 'Pending Reschedule' WHERE appointment_code = '$appointmentCode'";
+            if ($conn->query($updateSql) === TRUE) {
+                $message = "Reschedule requested for appointment '$appointmentCode'.";
+                $messageClass = "warning";
+                // You would then need a mechanism for the doctor to propose new times and for the patient to respond.
+            } else {
+                $message = "Error updating record: " . $conn->error;
+                $messageClass = "error";
+            }
+        } elseif ($action == "decline") {
+            $updateSql = "UPDATE appointments SET status = 'Declined' WHERE appointment_code = '$appointmentCode'";
+            if ($conn->query($updateSql) === TRUE) {
+                $message = "Appointment '$appointmentCode' declined.";
+                $messageClass = "error"; // Using error class for declined for visual distinction
+                // In a real application, you might want to allow the doctor to provide a reason for declining.
+                // You would also likely send a notification to the patient.
+            } else {
+                $message = "Error updating record: " . $conn->error;
+                $messageClass = "error";
+            }
+        }
+
+        if ($message) {
+            echo "<div class='" . $messageClass . " message'>" . $message . "</div>";
+        }
+    }
+
+    // --- Part 1: Displaying Appointments for Doctors ---
+
+    // Assuming you have a way to identify the logged-in doctor (e.g., session variable)
+    $loggedInDoctorId = 1; // Replace with the actual doctor ID from your session
+
+    // Fetch pending appointments for the logged-in doctor
+    $sql = "SELECT id, appointment_code, appointment_datetime, status, doctor_name
+            FROM appointments
+            WHERE doctor_id = $loggedInDoctorId AND status = 'Pending'
+            ORDER BY appointment_datetime";
+    $result = $conn->query($sql);
+
+    echo "<h3>Pending Appointments</h3>";
+
+    if ($result->num_rows > 0) {
+        echo "<table>";
+        echo "<tr><th>Appointment Code</th><th>Date & Time</th><th>Status</th><th>Doctor Name</th><th>Action</th></tr>";
+        while ($row = $result->fetch_assoc()) {
+            echo "<tr>";
+            echo "<td>" . $row["appointment_code"] . "</td>";
+            echo "<td>" . $row["appointment_datetime"] . "</td>";
+            echo "<td>" . $row["status"] . "</td>";
+            echo "<td>" . $row["doctor_name"] . "</td>";
+            echo "<td>";
+            echo "<form method='post' action=''>";
+            echo "<input type='hidden' name='appointment_code' value='" . $row["appointment_code"] . "'>";
+            echo "<input type='hidden' name='id' value='" . $row["id"] . "'>"; // Passing the 'id'
+            echo "<select name='action'>";
+            echo "<option value='accept'>Confirm</option>"; // Changed 'Accept' to 'Confirm' to match your status
+            echo "<option value='reschedule'>Reschedule</option>";
+            echo "<option value='decline'>Decline</option>";
+            echo "</select>";
+            echo "<input type='submit' value='Submit'>";
+            echo "</form>";
+            echo "</td>";
+            echo "</tr>";
+        }
+        echo "</table>";
+    } else {
+        echo "<p>No pending appointments.</p>";
+    }
+
+    $conn->close();
+
+    ?>
+
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Login | HealthSystem</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
+  <style>
+    body { transition: background 0.3s ease-in-out; }
+  </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 flex items-center justify-center min-h-screen">
+  <div class="w-full max-w-md bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-200">Patient Login</h2>
+      <button onclick="toggleDarkMode()" class="text-gray-600 dark:text-gray-300">
+        <i id="theme-icon" class="fas fa-moon"></i>
+      </button>
+    </div>
+    <form id="loginForm" class="space-y-4">
+      <div class="relative">
+        <input type="email" id="email" name="email" required placeholder="Email"
+               class="w-full p-3 pl-10 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none dark:bg-gray-700 dark:text-white">
+        <i class="fas fa-envelope absolute left-3 top-4 text-gray-400"></i>
+      </div>
+      <div class="relative">
+        <input type="password" id="password" name="password" required placeholder="Password"
+               class="w-full p-3 pl-10 pr-10 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none dark:bg-gray-700 dark:text-white">
+        <i class="fas fa-lock absolute left-3 top-4 text-gray-400"></i>
+        <i class="fas fa-eye absolute right-3 top-4 text-gray-400 cursor-pointer" onclick="togglePassword()"></i>
+      </div>
+      <p id="error-message" class="text-red-500 text-sm hidden text-center"></p>
+      <button type="submit" class="w-full bg-blue-500 hover:bg-blue-600 text-white p-3 rounded-lg">Login</button>
+    </form>
+
+   <!-- Forgot Password Link -->
+<p class="text-sm text-center text-gray-600 dark:text-gray-400 mt-4">
+  Forgot your password? 
+  <a href="forgot_password.php" class="text-blue-500 hover:underline">Reset it here</a>
+</p>
+
+<!-- Forgot Password Modal -->
+<div id="forgotPasswordModal" class="hidden fixed inset-0 flex justify-center items-center bg-black bg-opacity-50 z-50">
+  <div class="bg-white p-6 rounded-lg shadow-lg w-96 dark:bg-gray-800">
+    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Reset Your Password</h2>
+
+    <!-- Email -->
+    <input type="email" id="reset-email" class="w-full p-3 border rounded-lg dark:bg-gray-700 dark:text-white mb-3" placeholder="Enter your email">
+
+    <!-- Reset Code -->
+    <div id="generatedCodeSection" class="hidden mb-3">
+      <p class="text-sm text-center text-green-600 dark:text-green-400 mb-2">Use the following code:</p>
+      <p id="generated-code" class="text-center font-semibold text-lg text-blue-600 dark:text-blue-400"></p>
+    </div>
+
+    <!-- Code + New Password -->
+    <div id="passwordResetFields" class="hidden">
+      <input type="text" id="reset-code" class="w-full p-3 border rounded-lg dark:bg-gray-700 dark:text-white mb-3" placeholder="Enter Reset Code">
+      <input type="password" id="new-password" class="w-full p-3 border rounded-lg dark:bg-gray-700 dark:text-white mb-3" placeholder="New Password">
+      <input type="password" id="confirm-password" class="w-full p-3 border rounded-lg dark:bg-gray-700 dark:text-white mb-3" placeholder="Confirm New Password">
+      <button onclick="resetPassword()" class="w-full bg-green-600 hover:bg-green-700 text-white p-3 rounded-lg">Set New Password</button>
+      <p id="password-message" class="text-red-500 text-sm text-center mt-2 hidden"></p>
+    </div>
+
+    <!-- Request Reset Button -->
+    <button onclick="generateResetCode()" class="w-full bg-yellow-500 hover:bg-yellow-600 text-white p-3 rounded-lg mt-3">Generate Reset Code</button>
+    <p id="reset-message" class="text-red-500 text-sm text-center mt-2 hidden"></p>
+  </div>
+</div>
+
+
+    <!-- Sign Up Link -->
+    <p class="text-sm text-center text-gray-600 dark:text-gray-400 mt-4">
+      Don't have an account? 
+      <a href="sign_up.html" class="text-blue-500 hover:underline">Sign up here</a>
+    </p>
+  </div>
+
+  <script>
+    function togglePassword() {
+      const input = document.getElementById('password');
+      const icon = event.target;
+      input.type = input.type === 'password' ? 'text' : 'password';
+      icon.classList.toggle('fa-eye');
+      icon.classList.toggle('fa-eye-slash');
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark');
+      const icon = document.getElementById('theme-icon');
+      icon.classList.toggle('fa-moon');
+      icon.classList.toggle('fa-sun');
+    }
+
+    // Handle Login Form Submission
+    document.getElementById("loginForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const errorMessage = document.getElementById("error-message");
+
+      // Clear any existing error message
+      errorMessage.classList.add("hidden");
+
+      // Check if email and password are filled
+      if (!email || !password) {
+        errorMessage.textContent = "Please fill in all fields";
+        errorMessage.classList.remove("hidden");
+        return;  // Prevent form submission if fields are empty
+      }
+
+      // Send the form data to the server using Fetch API
+      fetch('login.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          window.location.href = "patient_dashboard.html"; // Redirect to the dashboard
+        } else {
+          errorMessage.textContent = data.message;
+          errorMessage.classList.remove("hidden");
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        errorMessage.textContent = "An unexpected error occurred. Please try again.";
+        errorMessage.classList.remove("hidden");
+      });
+    });
+
+    function showForgotPasswordModal() {
+      document.getElementById('forgotPasswordModal').classList.remove('hidden');
+    }
+
+    function requestResetCode() {
+      const email = document.getElementById("reset-email").value.trim();
+      const resetMessage = document.getElementById("reset-message");
+
+      resetMessage.classList.add("hidden"); // Clear any existing message
+
+      if (!email) {
+        resetMessage.textContent = "Please enter your email address.";
+        resetMessage.classList.remove("hidden");
+        return;
+      }
+
+      // Send the request for the reset code to the server
+      fetch('/request-reset.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          document.getElementById('newPasswordSection').classList.remove('hidden');
+          resetMessage.textContent = "A reset code has been sent to your email.";
+          resetMessage.classList.remove("hidden");
+        } else {
+          resetMessage.textContent = data.message;
+          resetMessage.classList.remove("hidden");
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        resetMessage.textContent = "An unexpected error occurred. Please try again.";
+        resetMessage.classList.remove("hidden");
+      });
+    }
+
+    function resetPassword() {
+      const resetCode = document.getElementById("reset-code").value.trim();
+      const newPassword = document.getElementById("new-password").value.trim();
+      const confirmPassword = document.getElementById("confirm-password").value.trim();
+      const passwordMessage = document.getElementById("password-message");
+
+      passwordMessage.classList.add("hidden"); // Clear any existing message
+
+      if (!resetCode || !newPassword || !confirmPassword) {
+        passwordMessage.textContent = "Please fill in all fields.";
+        passwordMessage.classList.remove("hidden");
+        return;
+      }
+
+      if (newPassword !== confirmPassword) {
+        passwordMessage.textContent = "Passwords do not match.";
+        passwordMessage.classList.remove("hidden");
+        return;
+      }
+
+      // Send the new password and reset code to the server
+      fetch('/reset-password.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ resetCode, newPassword })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          passwordMessage.textContent = "Password has been successfully reset!";
+          passwordMessage.classList.remove("hidden");
+        } else {
+          passwordMessage.textContent = data.message;
+          passwordMessage.classList.remove("hidden");
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        passwordMessage.textContent = "An unexpected error occurred. Please try again.";
+        passwordMessage.classList.remove("hidden");
+      });
+    }
+  </script>
+
+
+<script>
+  function showForgotPasswordModal() {
+    document.getElementById('forgotPasswordModal').classList.remove('hidden');
+  }
+
+  function generateResetCode() {
+    const email = document.getElementById("reset-email").value.trim();
+    const resetMessage = document.getElementById("reset-message");
+
+    resetMessage.classList.add("hidden");
+
+    if (!email) {
+      resetMessage.textContent = "Please enter your registered email.";
+      resetMessage.classList.remove("hidden");
+      return;
+    }
+
+    fetch('generate-reset-code.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        document.getElementById('generated-code').textContent = data.code;
+        document.getElementById('generatedCodeSection').classList.remove('hidden');
+        document.getElementById('passwordResetFields').classList.remove('hidden');
+      } else {
+        resetMessage.textContent = data.message;
+        resetMessage.classList.remove("hidden");
+      }
+    })
+    .catch(err => {
+      console.error(err);
+      resetMessage.textContent = "An error occurred. Please try again.";
+      resetMessage.classList.remove("hidden");
+    });
+  }
+
+  function resetPassword() {
+    const resetCode = document.getElementById("reset-code").value.trim();
+    const newPassword = document.getElementById("new-password").value.trim();
+    const confirmPassword = document.getElementById("confirm-password").value.trim();
+    const passwordMessage = document.getElementById("password-message");
+
+    passwordMessage.classList.add("hidden");
+
+    if (!resetCode || !newPassword || !confirmPassword) {
+      passwordMessage.textContent = "Please fill in all fields.";
+      passwordMessage.classList.remove("hidden");
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      passwordMessage.textContent = "Passwords do not match.";
+      passwordMessage.classList.remove("hidden");
+      return;
+    }
+
+    fetch('reset-password.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ resetCode, newPassword })
+    })
+    .then(res => res.json())
+    .then(data => {
+      passwordMessage.textContent = data.message;
+      passwordMessage.classList.remove("hidden");
+      if (data.success) {
+        passwordMessage.classList.add("text-green-600");
+      }
+    })
+    .catch(err => {
+      console.error(err);
+      passwordMessage.textContent = "Something went wrong. Try again.";
+      passwordMessage.classList.remove("hidden");
+    });
+  }
+</script>
+
+</body>
+</html>

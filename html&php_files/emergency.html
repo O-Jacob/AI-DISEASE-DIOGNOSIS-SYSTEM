@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Emergency & Alerts</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js" defer></script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom right, #4b1abd, #323a15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 2rem;
+      border-radius: 1.5rem;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #dc2626;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .prefix {
+      background: #f3f4f6;
+      padding: 0.6rem 1rem;
+      border-radius: 0.5rem;
+      border: 1px solid #ccc;
+      font-weight: bold;
+    }
+
+    input[type="tel"] {
+      flex: 1;
+      padding: 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+    }
+
+    select {
+      width: 100%;
+      padding: 0.6rem;
+      margin-top: 0.5rem;
+      border: 1px solid #ccc;
+      border-radius: 0.5rem;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+
+    .save-btn {
+      background: #16a34a;
+      color: white;
+      padding: 0.6rem 1rem;
+      border: none;
+      border-radius: 0.5rem;
+    }
+
+    .save-btn:hover {
+      background: #15803d;
+    }
+
+    .delete-btn {
+      margin-top: 0.7rem;
+      background: #ef4444;
+      color: white;
+      width: 100%;
+      padding: 0.7rem;
+      border: none;
+      border-radius: 0.5rem;
+    }
+
+    .delete-btn:hover {
+      background: #dc2626;
+    }
+
+    .send-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #dc2626;
+      color: white;
+      width: 100%;
+      padding: 1rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 0.75rem;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .send-btn:hover {
+      background: #b91c1c;
+    }
+
+    .send-btn i {
+      margin-right: 0.5rem;
+    }
+
+    small {
+      color: #dc2626;
+      margin-top: 0.3rem;
+      display: block;
+    }
+
+    .section {
+      margin-bottom: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🚨 Emergency & Alerts</h2>
+
+    <div class="section">
+      <label for="contactInput">Add Emergency Contact</label>
+      <div class="input-group">
+        <span class="prefix">+254</span>
+        <input type="tel" id="contactInput" placeholder="Enter 9-digit phone number" maxlength="9" />
+        <button onclick="addContact()" class="save-btn">➕ Save</button>
+      </div>
+      <small id="error-message"></small>
+    </div>
+
+    <div class="section">
+      <h3>Saved Contacts</h3>
+      <select id="contactDropdown">
+        <option value="">Select Contact</option>
+      </select>
+      <button onclick="deleteContact()" class="delete-btn">🗑️ Delete Selected Contact</button>
+    </div>
+
+    <button onclick="sendSMS()" class="send-btn">
+      <i class="fas fa-exclamation-triangle"></i> SEND EMERGENCY ALERT
+    </button>
+  </div>
+
+  <script>
+    function addContact() {
+      const input = document.getElementById("contactInput");
+      const contactDropdown = document.getElementById("contactDropdown");
+      const errorMessage = document.getElementById("error-message");
+
+      if (!/^[0-9]{9}$/.test(input.value)) {
+        errorMessage.textContent = "Please enter a valid 9-digit phone number.";
+        return;
+      }
+
+      errorMessage.textContent = "";
+      const newContact = `+254${input.value}`;
+      const option = document.createElement("option");
+      option.value = newContact;
+      option.textContent = newContact;
+      contactDropdown.appendChild(option);
+      input.value = "";
+    }
+
+    function deleteContact() {
+      const contactDropdown = document.getElementById("contactDropdown");
+      if (contactDropdown.selectedIndex > 0) {
+        contactDropdown.remove(contactDropdown.selectedIndex);
+      } else {
+        alert("Please select a contact to delete.");
+      }
+    }
+
+    function sendSMS() {
+      const contactDropdown = document.getElementById("contactDropdown");
+      const phone = contactDropdown.value;
+
+      if (!phone) {
+        alert("Please select a contact before sending an alert.");
+        return;
+      }
+
+      fetch("/send-sms", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone })
+      })
+      .then(response => response.json())
+      .then(data => alert(data.message))
+      .catch(error => alert("Failed to send SMS alert."));
+    }
+  </script>
+</body>
+</html>

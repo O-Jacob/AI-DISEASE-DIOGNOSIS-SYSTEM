@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Sign Up</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/js/all.min.js"></script>
+  <style>
+    body {
+      background-color: #e3f2fd;
+    }
+    .container {
+      background-color: rgba(255, 255, 255, 0.9);
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    }
+    .input-group {
+      position: relative;
+    }
+    .input-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: gray;
+    }
+    .input-field {
+      padding-left: 35px;
+    }
+    .error-text {
+      color: red;
+      font-size: 0.875rem;
+      margin-top: 5px;
+      display: none;
+    }
+    @media (max-width: 768px) {
+      .container {
+        margin: 10px;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-r from-blue-100 to-blue-300">
+  <div class="w-full max-w-sm bg-white rounded-2xl shadow-lg p-8 container">
+    <h2 class="text-2xl font-bold text-center mb-6">Sign Up</h2>
+
+    <form action="sign_up.php" method="POST" class="space-y-4" onsubmit="return validatePasswords()">
+      <div class="input-group">
+        <i class="fas fa-user input-icon"></i>
+        <input type="text" name="firstName" id="firstName" placeholder="First Name" required
+               class="mt-1 w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none input-field">
+      </div>
+
+      <div class="input-group">
+        <i class="fas fa-user input-icon"></i>
+        <input type="text" name="lastName" id="lastName" placeholder="Last Name" required
+               class="mt-1 w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none input-field">
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Gender</label>
+        <div class="flex space-x-4 mt-1">
+          <label class="inline-flex items-center">
+            <input type="radio" name="gender" value="Male" required class="form-radio text-blue-500">
+            <span class="ml-2">Male</span>
+          </label>
+          <label class="inline-flex items-center">
+            <input type="radio" name="gender" value="Female" required class="form-radio text-blue-500">
+            <span class="ml-2">Female</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <i class="fas fa-calendar-alt input-icon"></i>
+        <input type="date" name="dob" id="dob" required
+               class="mt-1 w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none input-field">
+      </div>
+
+      <div class="input-group">
+        <i class="fas fa-envelope input-icon"></i>
+        <input type="email" name="signUpEmail" id="signUpEmail" placeholder="Email" required autocomplete="email"
+               class="mt-1 w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none input-field">
+      </div>
+
+      <div class="input-group">
+        <i class="fas fa-lock input-icon"></i>
+        <input type="password" name="signUpPassword" id="signUpPassword" minlength="8" required
+               placeholder="Create Password" autocomplete="new-password"
+               class="mt-1 w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none input-field">
+      </div>
+
+      <div class="input-group">
+        <i class="fas fa-lock input-icon"></i>
+        <input type="password" name="confirmPassword" id="confirmPassword" minlength="8" required
+               placeholder="Confirm Password" autocomplete="new-password"
+               class="mt-1 w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none input-field">
+      </div>
+      <p id="passwordError" class="error-text">Password not matching</p>
+
+      <div class="flex justify-between items-center mt-4">
+        <a href="login.html" class="text-sm text-blue-500 hover:underline">Back to Login</a>
+        <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg">Sign Up</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function validatePasswords() {
+      const password = document.getElementById('signUpPassword').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const errorText = document.getElementById('passwordError');
+      
+      if (password !== confirmPassword) {
+        errorText.style.display = 'block';
+        return false;
+      } else {
+        errorText.style.display = 'none';
+        return true;
+      }
+    }
+  </script>
+</body>
+</html>

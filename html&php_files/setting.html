@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Mode Settings</title>
+    <style>
+        body {
+            background-color: #1e1e1e;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: left;
+            padding: 20px;
+            transition: background-color 0.3s ease;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: auto;
+            padding-top: 20px;
+        }
+
+        .title-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .title-container h2 {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .settings-icon {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+
+        .section-title {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 25px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            border-radius: 25px;
+            transition: 0.4s;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            border-radius: 50%;
+            transition: 0.4s;
+        }
+
+        input:checked + .slider {
+            background-color: #007bff;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+
+        .dropdown {
+            margin-top: 10px;
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        .save-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .preview-box {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #333;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .text-black {
+            color: black !important;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 90%;
+            }
+        }
+    </style>
+<script src="setting.js"></script>
+
+</head>
+<body>
+
+    <div class="container">
+        <div class="title-container">
+            <div class="back-button" onclick="goBack()">
+                <img src="https://cdn-icons-png.flaticon.com/512/271/271220.png" alt="Back" width="24" height="24">
+            </div>
+            <h2>Settings</h2>
+            <img class="settings-icon" src="AI_pic.jpg" alt="Settings">
+        </div>
+
+        <div class="section-title">Dark Mode</div>
+        <div class="toggle-section">
+            <label class="toggle-switch">
+                <input type="checkbox" id="darkModeToggle">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="section-title">Font Size</div>
+        <select id="fontSize" class="dropdown">
+            <option value="small">Small</option>
+            <option value="medium" selected>Medium</option>
+            <option value="large">Large</option>
+        </select>
+
+        <div class="section-title">Language</div>
+        <select id="language" class="dropdown">
+            <option value="english" selected>English</option>
+            <option value="spanish">Spanish</option>
+            <option value="french">French</option>
+        </select>
+
+        <button class="save-btn" onclick="saveSettings()">Save Settings</button>
+
+        <div class="preview-box text-black">
+            This text will remain black even in dark mode.
+        </div>
+
+    </div>
+
+    <script>
+        function saveSettings() {
+            const isDarkMode = document.getElementById("darkModeToggle").checked;
+            const fontSize = document.getElementById("fontSize").value;
+            const language = document.getElementById("language").value;
+
+            localStorage.setItem("darkMode", isDarkMode ? 'on' : 'off');
+            localStorage.setItem("fontSize", fontSize);
+            localStorage.setItem("language", language);
+
+            updateUI(isDarkMode, fontSize, language);
+        }
+
+        function loadSettings() {
+            const savedMode = localStorage.getItem("darkMode") === 'on';
+            const savedFontSize = localStorage.getItem("fontSize") || 'medium';
+            const savedLanguage = localStorage.getItem("language") || 'english';
+
+            document.getElementById("darkModeToggle").checked = savedMode;
+            document.getElementById("fontSize").value = savedFontSize;
+            document.getElementById("language").value = savedLanguage;
+
+            updateUI(savedMode, savedFontSize, savedLanguage);
+        }
+
+        function updateUI(isDarkMode, fontSize, language) {
+            document.body.style.backgroundColor = isDarkMode ? '#1e1e1e' : '#f5f5f5';
+            document.body.style.color = isDarkMode ? 'white' : 'black';
+            document.body.style.fontSize = fontSize === 'small' ? '14px' : (fontSize === 'large' ? '20px' : '16px');
+        }
+
+        // function goBack() {
+        //     window.location.href = "patient_dashboard.html"; 
+        // }
+
+        loadSettings();
+    </script>
+
+</body>
+</html>

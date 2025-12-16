@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Support - Healthcare AI Chatbot</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="setting.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #121212;
+            margin: 0;
+            padding: 0;
+            color: white;
+        }
+        .fab.fa-whatsapp {
+    color: #25D366; /* WhatsApp Green */
+    font-size: 23px;
+}
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #1e1e1e;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .back-button {
+            text-decoration: none;
+            font-size: 16px;
+            color: white;
+            margin-bottom: 20px;
+            display: inline-block;
+            background-color: #FF5733;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+        }
+
+        .back-button:hover {
+            background-color: #e64a19;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        h1 {
+            color: #FF5733;
+        }
+
+        .contact-info, .faq, section {
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #009688;
+            border-bottom: 2px solid #555;
+            padding-bottom: 5px;
+        }
+
+        .contact-info p {
+            font-size: 16px;
+            margin: 10px 0;
+            color: white;
+        }
+
+        .faq details {
+            margin-bottom: 10px;
+            color: white;
+        }
+
+ /* Follow Us Section Styling */
+.social-icons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.social-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #333;
+    color: white;
+    font-size: 24px;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.social-icons a:hover {
+    transform: scale(1.2);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Brand colors on hover */
+.social-icons a[title="Facebook"]:hover { background-color: #1877f2; }
+.social-icons a[title="Twitter (X)"]:hover { background-color: #000; }
+.social-icons a[title="Instagram"]:hover { background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5); }
+.social-icons a[title="LinkedIn"]:hover { background-color: #0077b5; }
+.social-icons a[title="YouTube"]:hover { background-color: #ff0000; }
+
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: white;
+        }
+
+        a {
+            color: #e91e63;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        details[open] {
+            background-color: #333;
+            border-radius: 5px;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <a href="patient_dashboard.html" class="back-button">←Back</a>
+
+    <div class="container">
+        <header>
+            <h1>Contact & Support</h1>
+            <p>Need help? Get in touch with us!</p>
+        </header>
+
+        <section class="contact-info">
+            <h2>Contact Information</h2>
+            <p><i class="fas fa-envelope"></i> 
+                <a href="mailto:juniorjacob467@gmail.com">juniorjacob467@gmail.com</a>
+            </p>
+            <p><i class="fas fa-phone-alt"></i> +254745696832</p>
+            <p><i class="fab fa-whatsapp text-green-500"></i> 
+                <a href="https://wa.me/254745696832" target="_blank">Chat on WhatsApp</a>
+            </p>
+        </section>
+        
+
+        <section class="faq">
+            <h2>Frequently Asked Questions</h2>
+            <details>
+                <summary>How do I use the chatbot?</summary>
+                <p>Simply type your symptoms and follow the AI’s guidance.</p>
+            </details>
+            <details>
+                <summary>Is my data safe?</summary>
+                <p>Yes, we use end-to-end encryption to protect your information.</p>
+            </details>
+            <details>
+                <summary>Can I trust the diagnosis?</summary>
+                <p>The chatbot is AI-powered and provides insights, but always consult a doctor.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 style="text-align: center;">Follow Us</h2>
+            <p style="text-align: center;">Stay connected with us through our social media channels:</p>
+            <div class="social-icons">
+                <a href="https://www.facebook.com/june.master.7" target="_blank" title="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://twitter.com/@oriedojr"target="_blank" title="Twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="https://www.instagram.com/ot._jacob" target="_blank" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/YourProfile" target="_blank" title="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://www.youtube.com/@jacob_Oti" target="_blank" title="YouTube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+            </div>
+        </section>
+        
+        
+        
+        
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Healthcare AI Chatbot | All rights reserved.</p>
+    </footer>
+</body>
+</html>

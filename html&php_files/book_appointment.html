@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="w-full max-w-md bg-white p-8 rounded-lg shadow-lg">
+        <h2 class="text-2xl font-bold text-center mb-4">Book an Appointment</h2>
+        <form id="appointmentForm" class="space-y-4">
+            <select id="doctor_id" name="doctor_id" required class="w-full p-3 border rounded-lg">
+                <option value="">Select Doctor</option>
+            </select>
+            <input type="datetime-local" id="appointment_datetime" name="appointment_datetime" required class="w-full p-3 border rounded-lg">
+            <p id="error-message" class="text-red-500 text-sm hidden text-center"></p>
+            <button type="submit" class="w-full bg-blue-500 hover:bg-blue-600 text-white p-3 rounded-lg">Book Appointment</button>
+        </form>
+        <p class="text-center text-gray-600 mt-4">
+            <a href="view_appointments.php" class="text-blue-500 hover:underline">View Appointments</a>
+        </p>
+        <p class="text-center text-gray-600 mt-4">
+            <a href="view_response.php" class="text-blue-500 hover:underline">See doctor response</a>
+        </p>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Load doctor list
+            fetch("fetch_doctors.php")
+                .then(response => response.json())
+                .then(doctors => {
+                    const doctorSelect = document.getElementById("doctor_id");
+                    doctors.forEach(doctor => {
+                        const option = document.createElement("option");
+                        option.value = doctor.Doc_id;
+                        option.textContent = doctor.DisplayName;
+                        doctorSelect.appendChild(option);
+                    });
+                });
+        });
+
+        document.getElementById("appointmentForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const doctor_id = document.getElementById("doctor_id").value;
+            const appointment_datetime = document.getElementById("appointment_datetime").value;
+            const errorMessage = document.getElementById("error-message");
+
+            errorMessage.classList.add("hidden");
+
+            fetch("book_appointment.php", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: `doctor_id=${encodeURIComponent(doctor_id)}&appointment_datetime=${encodeURIComponent(appointment_datetime)}`
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    alert(data.message + "\nAppointment Code: " + data.appointment_code);
+                    document.getElementById("appointmentForm").reset();
+                } else {
+                    errorMessage.textContent = data.message;
+                    errorMessage.classList.remove("hidden");
+                }
+            })
+            .catch(error => {
+                errorMessage.textContent = "An error occurred.";
+                errorMessage.classList.remove("hidden");
+                console.error("Error:", error);
+            });
+        });
+    </script>
+</body>
+</html>
